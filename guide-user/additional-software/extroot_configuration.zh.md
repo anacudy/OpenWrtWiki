@@ -8,11 +8,11 @@ OpenWrt 可以配置 extroot，借助外部存储设备（USB、SATA、SD 卡等
 
 在大多数受支持的设备上，OpenWrt 会把内部存储划分为 `rootfs` 分区，以及 `rootfs_data` 或 `ubifs` 分区，并将它们合并为一个可写的 [overlay](https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/Documentation/filesystems/overlayfs.rst) 文件系统。
 
-| 分区 | 挂载点 | 压缩 | 可写 |
-| --- | --- | --- | --- |
-| `rootfs` | `/rom` | 是 | 否 |
-| `rootfs_data`<br>`ubifs` | `/overlay`<br>`/rom/overlay` | 否 | 是 |
-| `overlay` | `/` | 未修改的文件 | 是 |
+| 分区                     | 挂载点                       | 压缩         | 可写 |
+| ------------------------ | ---------------------------- | ------------ | ---- |
+| `rootfs`                 | `/rom`                       | 是           | 否   |
+| `rootfs_data`<br>`ubifs` | `/overlay`<br>`/rom/overlay` | 否           | 是   |
+| `overlay`                | `/`                          | 未修改的文件 | 是   |
 
 这样一来，即使内部存储极小（最低 4 MiB），OpenWrt 也装得下，同时还允许在可写分区中写入设置、安装部分软件包，而无需改动所用到的全部 Linux 程序。
 
